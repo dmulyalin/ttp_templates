@@ -27,7 +27,7 @@ Example normalized output (YAML):
 
 <input>
 commands = [
-    "show run section vlan"
+    "show run section vlan|!"
 ]
 platform = [
     "arista_eos", # scrapli and netmiko

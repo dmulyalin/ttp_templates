@@ -10,7 +10,7 @@ ttp://platform/arista_eos_show_running_config_section_vrf.txt
 Template to parse Arista EOS VRF configuration and normalize it to a flat list
 of VRF dictionaries.
 
-This template requires output of 'show running-config section vrf'.
+This template collects `show running-config section vrf|!`.
 
 Returns normalized list of dictionaries, each dictionary has these keys:
 
@@ -37,7 +37,7 @@ EVPN route targets are excluded.
 Template to parse Arista EOS VRF configuration and normalize it to a flat list
 of VRF dictionaries.
 
-This template requires output of 'show running-config section vrf'.
+This template collects 'show running-config section vrf|!'.
 
 Returns normalized list of dictionaries, each dictionary has these keys:
 
@@ -56,7 +56,7 @@ EVPN route targets are excluded.
 
 <input>
 commands = [
-    "show running-config section vrf"
+    "show running-config section vrf|!"
 ]
 platform = [
     "arista_eos", # scrapli and netmiko

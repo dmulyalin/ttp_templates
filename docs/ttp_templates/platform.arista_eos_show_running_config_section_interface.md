@@ -10,7 +10,7 @@ ttp://platform/arista_eos_show_running_config_section_interface.txt
 Template to parse Arista interfaces configuration and normalize it to a
 flat list of dictionaries suitable for Netbox import.
 
-This template requires output of 'show running-config section interface'.
+This template collects `show running-config section interface|!`.
 
 The transform macro returns a list of dictionaries where each dictionary
 contains the following keys (missing values are set to `null` / `None`):
@@ -77,7 +77,7 @@ Example normalized output (YAML):
 Template to parse Arista interfaces configuration and normalize it to a
 flat list of dictionaries suitable for Netbox import.
 
-This template requires output of 'show running-config section interface'.
+This template collects 'show running-config section interface|!'.
 
 The transform macro returns a list of dictionaries where each dictionary
 contains the following keys (missing values are set to 'null' / 'None'):
@@ -136,7 +136,7 @@ Example normalized output (YAML):
 
 <input>
 commands = [
-    "show running-config section interface"
+    "show running-config section interface|!"
 ]
 platform = [
     "arista_eos", # scrapli and netmiko

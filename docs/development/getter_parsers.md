@@ -170,7 +170,7 @@ Collect the following outputs for each platform and supply them to the parser:
 
 | Platform | VRRP configuration | Interface VRF assignments |
 |---|---|---|
-| Arista EOS | `show running-config section vrrp` | Captured from `vrf <name>` lines in the same interface sections; no additional command |
+| Arista EOS | `show running-config section vrrp\|!` | Captured from `vrf <name>` lines in the same interface sections; no additional command |
 | Cisco IOS-XR | `show running-config formal router vrrp` | `show run formal interface \| inc vrf` |
 | Cisco NX-OS | `show running-config vrrp` or `show running-config vrrpv3` | `show run interface \| inc "interface\|vrf"` |
 | Juniper Junos | `show configuration \| display inheritance \| display set \| match vrrp` | `show configuration routing-instances \| display inheritance \| display set \| match interface` |

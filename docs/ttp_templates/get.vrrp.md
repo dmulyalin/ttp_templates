@@ -11,7 +11,7 @@ Template to parse and normalize Arista EOS VRRP interface configuration.
 
 This template requires output of:
 
-- `show running-config section vrrp`
+- `show running-config section vrrp|!`
 
 Both legacy and current EOS syntax are supported, including `ip` and `ipv4`
 virtual addresses, IPv6 virtual addresses, `priority` and `priority-level`,

@@ -86,7 +86,7 @@ Collected commands by platform:
 Collected commands by platform:
 
 - A10: `show running-config partition-config all | section interface`
-- Arista EOS: `show running-config section interface`
+- Arista EOS: `show running-config section interface|!`
 - Cisco IOS: `show running-config | section interface`
 - Cisco IOS-XR: `show running-config interface`, `show running-config router vrrp`, and `show running-config router hsrp`
 - Cisco NX-OS: `show running-config interface`
@@ -140,7 +140,7 @@ Collected commands by platform:
 
 Collected commands by platform:
 
-- Arista EOS: `show running-config section vrf`
+- Arista EOS: `show running-config section vrf|!`
 - Cisco IOS: `show running-config vrf`
 - Cisco IOS-XR: `show running-config vrf` and `show run formal interface | inc vrf`
 - Cisco NX-OS: `show running-config | section "vrf context"` and `show run interface | include "interface|vrf"`
@@ -150,7 +150,7 @@ Collected commands by platform:
 
 Collected commands by platform:
 
-- Arista EOS: `show running-config section vrrp`
+- Arista EOS: `show running-config section vrrp|!`
 - Cisco IOS-XR: `show running-config formal router vrrp`
 - Cisco NX-OS: `show running-config vrrp` or `show running-config vrrpv3`
 - Juniper Junos: `show configuration | display inheritance | display set | match vrrp`

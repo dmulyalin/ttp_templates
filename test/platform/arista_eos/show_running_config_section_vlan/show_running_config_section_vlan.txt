@@ -15,6 +15,7 @@ vlan 4094
    name MLAG_PEER
 !
 interface Ethernet5
+   description VLAN uplink
    switchport trunk allowed vlan 100-102
    switchport trunk native vlan 10
 !

@@ -1,5 +1,21 @@
 # Release Notes
 
+## 0.6.23
+
+### BUGS
+
+1. Fixed the Arista EOS `vlans` getter assigning interface descriptions to
+   VLANs. The getter now collects `show run section vlan|!` to retain `!`
+   separators between configuration stanzas.
+2. Fixed the Arista EOS `interfaces` getter collection command to preserve
+   `!` stanza separators by using `show running-config section interface|!`.
+3. Fixed the Arista EOS `vrfs` getter collection command to preserve `!` stanza
+   separators by using `show running-config section vrf|!`.
+4. Fixed the Arista EOS `vrrp` getter collection command to preserve `!` stanza
+   separators by using `show running-config section vrrp|!`.
+
+---
+
 ## 0.6.22
 
 ### BUGS

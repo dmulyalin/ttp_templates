@@ -10,7 +10,7 @@ ttp://get/vrfs.txt
 Template to parse Arista EOS VRF configuration and normalize it to a flat list
 of VRF dictionaries.
 
-This template requires output of 'show running-config section vrf'.
+This template collects `show running-config section vrf|!`.
 
 Returns normalized list of dictionaries, each dictionary has these keys:
 

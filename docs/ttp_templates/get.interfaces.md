@@ -10,7 +10,7 @@ ttp://get/interfaces.txt
 Template to parse Arista interfaces configuration and normalize it to a
 flat list of dictionaries suitable for Netbox import.
 
-This template requires output of 'show running-config section interface'.
+This template collects `show running-config section interface|!`.
 
 The transform macro returns a list of dictionaries where each dictionary
 contains the following keys (missing values are set to `null` / `None`):
