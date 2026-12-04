@@ -32,7 +32,7 @@ def check_is_physical_port(data):
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces**.{{ interface }}**">
 interface {{ interface | resuball(IfsNormalize) }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  switchport {{ is_l2 | set(True) }}
  switchport access vlan {{ access_vlan }}
  switchport mode {{ l2_mode }}
@@ -48,7 +48,7 @@ interface {{ interface | resuball(IfsNormalize) }}
 <group name="{{ local_hostname }}.interfaces**.{{ interface }}**.state">
 {{ interface | _start_ | resuball(IfsNormalize) | macro("check_is_physical_port") }} is {{ admin | ORPHRASE }}, line protocol is {{ line }}
 {{ interface | _start_ | resuball(IfsNormalize) | macro("check_is_physical_port") }} is {{ admin | ORPHRASE }}, line protocol is {{ line }} ({{ line_status }})
-  Description: {{ description | re(".+") }} 
+  Description: {{ description | re(".+") | strip }}
   Hardware is {{ hardware | ORPHRASE }}, address is {{ mac }} (bia {{ ignore }})
   MTU {{ mtu }} bytes, BW {{ bw_kbits }} Kbit/sec, DLY 1000 usec, 
   {{ duplex }}-duplex, {{ link_type }}, media type is {{ media_type }}

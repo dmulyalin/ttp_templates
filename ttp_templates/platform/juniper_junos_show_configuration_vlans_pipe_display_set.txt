@@ -46,7 +46,7 @@ def transform_vlans_to_records(data):
 
 <group name="vlans**.{{ name }}**" method="table">
 set vlans {{ name }} vlan-id {{ vid | to_int }}
-set vlans {{ name }} description "{{ description | re(".+") }}"
+set vlans {{ name }} description "{{ description | re(".+") | strip }}"
 set vlans {{ name }} l3-interface {{ l3_interface }}
 </group>
 

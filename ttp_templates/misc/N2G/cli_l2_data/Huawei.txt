@@ -47,7 +47,7 @@ def lldp_choose_bottom_label(data):
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces**.{{ interface }}**">
 interface {{ interface | resuball(IfsNormalize) }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  port link-type {{ l2_mode }}
  dot1q termination vid {{ dot1q_vid }}
  port trunk allow-pass vlan {{ trunk_vlans | unrange("to", " ") | replace(' ', ',') | joinmatches(",") }}
@@ -80,8 +80,8 @@ Port ID                            :{{ trgt_label | ORPHRASE | resuball(IfsNorma
 Chassis ID                         :{{ data.chassis_id }}
 System name                        :{{ target.id | split(".") | item(0) | split("(") | item(0) }}
 HUAWEI {{ target.bottom_label_2 }}
-System description                 :{{ target.bottom_label | ORPHRASE }}
-Port description                   :{{ data.peer_port_description | re(".+") | notequal("--") }}
+System description                 :{{ target.bottom_label | re(".+") | strip }}
+Port description                   :{{ data.peer_port_description | re(".+") | strip | notequal("--") }}
 System capabilities supported      :{{ data.peer_capabilities | ORPHRASE | notequal("--") }}
 Maximum frame Size                 :{{ data.peer_mtu | notequal("--") }}
 Management address                 :{{ target.top_label }}

@@ -40,7 +40,7 @@ def check_lldp_peer_name(data):
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces**.{{ interface }}**">
 interface {{ interface | resuball(IfsNormalize) }}
-  description {{ description | re(".+") }}
+  description {{ description | re(".+") | strip }}
   switchport {{ is_l2 | set(True) }}
   switchport access vlan {{ access_vlan }}
   switchport mode {{ l2_mode }}
@@ -60,7 +60,7 @@ interface {{ interface | resuball(IfsNormalize) }}
 admin state is {{ admin | ORPHRASE }},{{ ignore(".*") }}
 admin state is {{ admin }}
   Belongs to {{ parent_lag }}
-  Description: {{ description | re(".+") }} 
+  Description: {{ description | re(".+") | strip }}
   Hardware: {{ hardware | ORPHRASE }}, address: {{ mac }} (bia {{ bia }})
   Hardware is {{ hardware }}, address is  {{ mac }}
   MTU {{ mtu }} bytes, BW {{ bw_kbits }} Kbit, DLY 10 usec
@@ -81,9 +81,9 @@ vlan {{ vid | exclude(",") }}
 Chassis id: {{ data.chassis_id }}
 Port id: {{ trgt_label | ORPHRASE | resuball(IfsNormalize) }}
 Local Port id: {{ src_label | resuball(IfsNormalize) }}
-Port Description: {{ data.peer_port_description | re(".+") }}
+Port Description: {{ data.peer_port_description | re(".+") | strip }}
 System Name: {{ target.id | ORPHRASE | split(".") | item(0) | split("(") | item(0) }}
-System Description: {{ data.peer_system | ORPHRASE}}
+System Description: {{ data.peer_system | re(".+") | strip }}
 System Capabilities: {{ data.peer_capabilities | ORPHRASE }}
 Management Address: {{ target.top_label }}
 {{ source | set("local_hostname") }}

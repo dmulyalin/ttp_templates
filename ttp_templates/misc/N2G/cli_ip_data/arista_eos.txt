@@ -21,7 +21,7 @@ hostname {{ local_hostname | record("local_hostname") }}
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces.{{ interface }}">
 interface {{ interface | resuball("IfsNormalize") }}
-   description {{ port_description | re(".+") }}
+   description {{ port_description | re(".+") | strip }}
    vrf {{ vrf }}
    <group name="ip_addresses*" chain="add_network()" method="table">
    ip address {{ ip | IP }}/{{ netmask }}

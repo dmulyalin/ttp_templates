@@ -86,7 +86,7 @@ def transform_interfaces_to_records(data):
 <group name="interfaces*">
 device-context {{ device_context | _start_ }}
   interface {{ name | re("management") | let("kind", "management") }}
-    name {{ description | re(".+") }}
+    name {{ description | re(".+") | strip }}
     enable {{ enabled | set(True) | default(True) }}
     disable {{ enabled | set(False) }}
     ip default-gateway {{ default_gateway }}
@@ -108,7 +108,7 @@ device-context {{ device_context | _start_ }}
 ## ------------------------------------------------------------------------------------------
 <group name="interfaces*">
 interface {{ kind }} {{ identifier | _start_ }}
-  name {{ description | re(".+") }}
+  name {{ description | re(".+") | strip }}
   enable {{ enabled | set(True) | default(True) }}
   disable {{ enabled | set(False) }}
   mtu {{ mtu | to_int }}
@@ -136,7 +136,7 @@ vlan {{ identifier | _start_ }}
   tagged trunk {{ tagged_trunk_id | to_int }}
   untagged trunk {{ untagged_trunk_id | to_int }}
   router-interface ve {{ router_interface | to_int }}
-  name {{ description | re(".+") }}
+  name {{ description | re(".+") | strip }}
 !{{ _end_ }}
 </group>
 

@@ -29,7 +29,7 @@ For address family: {{ afi_name | ORPHRASE | _start_ }}
   <group name="neighbors*">
 BGP neighbor is {{ remote_address | _start_ }}, remote AS {{ remote_as | to_int }}, {{ peering_type }} link
 BGP neighbor is {{ remote_address | _start_ }}, vrf {{ vrf }}, remote AS {{ remote_as | to_int }}, {{ peering_type }} link
- Description: {{ description | ORPHRASE }}
+ Description: {{ description | re(".+") | strip }}
   BGP version {{ ignore }}, remote router ID {{ router_id }}
   BGP state = {{ bgp_state | ORPHRASE }}
   Last read {{ ignore }}, last write {{ ignore }}, hold time is {{ hold_time | to_int }}, keepalive interval is {{ keepalive | to_int }} seconds
@@ -52,7 +52,7 @@ router bgp {{ router_asn | _start_ }}
  neighbor {{ peer | _start_ }} peer-group {{ peer_group }}
  neighbor {{ peer | _start_ }} local-as {{ local_as }}
  neighbor {{ peer | _start_ }} local-as {{ local_as }} {{ _options | ORPHRASE }}
- neighbor {{ peer | _start_ }} description {{ description | ORPHRASE }}
+ neighbor {{ peer | _start_ }} description {{ description | re(".+") | strip }}
  neighbor {{ peer | _start_ }} update-source {{ update_source }}
  neighbor {{ peer | _start_ }} route-map {{ policy }} {{ direction }}
  </group>
@@ -66,7 +66,7 @@ router bgp {{ router_asn | _start_ }}
   neighbor {{ peer | _start_ }} peer-group {{ peer_group }}
   neighbor {{ peer | _start_ }} local-as {{ local_as }}
   neighbor {{ peer | _start_ }} local-as {{ local_as }} {{ _options | ORPHRASE }}
-  neighbor {{ peer | _start_ }} description {{ description | ORPHRASE }}
+  neighbor {{ peer | _start_ }} description {{ description | re(".+") | strip }}
   neighbor {{ peer | _start_ }} update-source {{ update_source }}
   neighbor {{ peer | _start_ }} route-map {{ policy }} {{ direction }}
   </group>

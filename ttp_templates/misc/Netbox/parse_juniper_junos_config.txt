@@ -113,7 +113,7 @@ set system services ssh rate-limit {{ rate_limit }}
 ## VRFs configuration
 ## ------------------------------------------------------------------------------------------
 <group name="vrf**.{{ vrf }}**" method="table" expand="">
-set routing-instances {{ vrf }} description {{ description | re(".+") | default("") }}
+set routing-instances {{ vrf }} description {{ description | re(".+") | strip | default("") }}
 set routing-instances {{ vrf }} instance-type {{ instance_type }}
 set routing-instances {{ vrf }} routing-options router-id {{ routing_options.rid }}
 set routing-instances {{ vrf }} vrf-import {{ rpl_import }}
@@ -142,7 +142,7 @@ set routing-instances {{ vrf }} bridge-domains {{ bd_name }} proxy-mac {{ proxy_
 ## Interfaces configuration
 ## ------------------------------------------------------------------------------------------
 <group name="interfaces**.{{ name }}**" method="table">
-set interfaces {{ name }} description "{{ description | re(".+") | default("") }}"
+set interfaces {{ name }} description "{{ description | re(".+") | strip | default("") }}"
 set interfaces {{ name }} mtu {{ mtu | to_int }}
 set interfaces {{ name | let("enabled", False) }} disable
 set interfaces {{ name }} gigether-options {{ gigether_options }}
@@ -168,7 +168,7 @@ set interfaces {{ name | let("is_enabled", True) }} damping enable
 </group>
 
 <group name="interfaces**.{{ name }}**" functions="sformat('{name}.{unit}', 'name') | del('unit')" method="table">
-set interfaces {{ name }} unit {{ unit }} description {{ description | re(".+") | default("") }}
+set interfaces {{ name }} unit {{ unit }} description {{ description | re(".+") | strip | default("") }}
 set interfaces {{ name }} unit {{ unit }} vlan-id {{ dot1q }}
 </group>
 
@@ -245,7 +245,7 @@ set protocols bgp group {{ name }} import {{ rpl }}
 
 <group name="bgp**.neighbors**.{{ neighbor_ip }}**" method="table">
 set protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }}
-set protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} description {{ description | re(".+") }}
+set protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} description {{ description | re(".+") | strip }}
 set protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} peer-as {{ neighbor_asn }}
 set protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} family {{ ignore(PHRASE) }}
 </group>
@@ -285,7 +285,7 @@ set routing-instances {{ vrf }} protocols bgp group {{ name }} import {{ rpl }}
 
 <group name="bgp**.vrf**.{{ vrf }}**.neighbors**.{{ neighbor_ip }}**" method="table">
 set routing-instances {{ vrf }} protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }}
-set routing-instances {{ vrf }} protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} description {{ description | re(".+") }}
+set routing-instances {{ vrf }} protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} description {{ description | re(".+") | strip }}
 set routing-instances {{ vrf }} protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} peer-as {{ neighbor_asn }}
 set routing-instances {{ vrf }} protocols bgp group {{ neighbor_group }} neighbor {{ neighbor_ip }} family {{ ignore(PHRASE) }}
 </group>
@@ -343,7 +343,7 @@ set protocols isis interface {{ interface }} family {{ afi }} bfd-liveness-detec
 ## Vlans configuration
 ## ------------------------------------------------------------------------------------------
 <group name="vlans**.{{ name }}**" method="table">
-set vlans {{ name }} description {{ description | re(".+") }}
+set vlans {{ name }} description {{ description | re(".+") | strip }}
 set vlans {{ name }} vlan-id {{ vid }}
 set vlans {{ name }} l3-interface {{ l3_interface }}
 </group>

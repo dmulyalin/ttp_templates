@@ -61,7 +61,7 @@ def transform_vrfs_to_records(data):
 
 <group name="vrfs**.{{ name }}**">
 ip vrf {{ name | _start_ }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  rd {{ rd }}
  route-target export {{ rt_export | to_list | joinmatches }}
  route-target import {{ rt_import | to_list | joinmatches }}
@@ -73,7 +73,7 @@ ip vrf {{ name | _start_ }}
 
 <group name="vrfs**.{{ name }}**">
 vrf definition {{ name | _start_ }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  rd {{ rd }}
  route-target export {{ rt_export | to_list | joinmatches }}
  route-target import {{ rt_import | to_list | joinmatches }}

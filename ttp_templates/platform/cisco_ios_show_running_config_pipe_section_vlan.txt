@@ -47,7 +47,7 @@ def transform_vlans_to_records(data):
 <group name="vlans*">
 vlan {{ vid | re("[0-9,-]+") | _start_ }}
  name {{ name | re(".+") }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
 !{{ _end_ }}
 </group>
 

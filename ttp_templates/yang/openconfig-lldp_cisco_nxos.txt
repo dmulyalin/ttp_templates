@@ -96,13 +96,13 @@ hostname="gethostname"
 Chassis id: {{ chassis-id | mac_eui }}
 Port id: {{ port-id | resuball(ifmap) }}
 Local Port id: {{ local_port | resuball(ifmap) }}
-Port Description: {{ port-description | re(".+") | default(None) }}
+Port Description: {{ port-description | re(".+") | strip | default(None) }}
 System Name: {{ system-name }}
 Management Address: {{ management-address | default(None) }}
   
 <group name="_">
-System Description: {{ system-description | re(".+") | joinmatches(" ") }}
-{{ system-description | _line_ | joinmatches(" ") }}
+System Description: {{ system-description | re(".+") | strip | joinmatches(" ") }}
+{{ system-description | _line_ | strip | joinmatches(" ") }}
 Time remaining: {{ ignore }} seconds {{ _end_ }}
 </group>
 

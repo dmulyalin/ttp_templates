@@ -120,7 +120,7 @@ vlan {{ vlan }}
 ## ------------------------------------------------------------------------------------------
 <group name="vrf*">
 vrf instance {{ name }}
-   description {{ description | re(".+") | default("") }}
+   description {{ description | re(".+") | strip | default("") }}
    rd {{ rd }}
 !{{ _end_ }}
 </group>
@@ -137,7 +137,7 @@ ntp server vrf {{ vrf }} {{ server }}
 ## ------------------------------------------------------------------------------------------
 <group name="interfaces*" functions="contains('name') | macro('add_interface_type') | macro('add_parent_interface')">
 interface {{ name | _start_ }}
-   description {{ description | re(".*") | default("") }}
+   description {{ description | re(".*") | strip | default("") }}
    mtu {{ mtu | to_int }}
    no switchport {{ is_l3_interface | set(True) }}
    vrf {{ vrf }}
@@ -205,7 +205,7 @@ router bgp {{ asn }}
    neighbor {{ neighbor_ip | let("bfd_enabled", True) }} bfd 
    neighbor {{ neighbor_ip | let("send_community", True) }} send-community
    neighbor {{ neighbor_ip }} maximum-routes {{ maxr_routes }}  
-   neighbor {{ neighbor_ip }} description {{ description | re(".+") }}
+   neighbor {{ neighbor_ip }} description {{ description | re(".+") | strip }}
    </group>
 
    <group name="vlan_aware_bundle*">
@@ -242,7 +242,7 @@ router bgp {{ asn }}
       neighbor {{ neighbor_ip | let("bfd_enabled", True) }} bfd 
       neighbor {{ neighbor_ip | let("send_community", True) }} send-community
       neighbor {{ neighbor_ip }} maximum-routes {{ maxr_routes }}  
-      neighbor {{ neighbor_ip }} description {{ description | re(".+") }}
+      neighbor {{ neighbor_ip }} description {{ description | re(".+") | strip }}
       </group>
    </group>
 !{{ _end_ }}

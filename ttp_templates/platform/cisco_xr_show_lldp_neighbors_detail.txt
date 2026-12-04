@@ -38,7 +38,7 @@ def transform_lldp_neighbors_to_records(payload):
 Local Interface: {{ interface | _start_ }}
 Chassis id: {{ remote_chassi_id }}
 Port id: {{ remote_interface | ORPHRASE }}
-Port Description: {{ remote_interface_description | re(".+") }}
+Port Description: {{ remote_interface_description | re(".+") | strip }}
 System Name: {{ remote_device | re(".+") }}
   IPv4 address: {{ ipv4_address }}
   IPv6 address: {{ ipv6_address }}

@@ -19,7 +19,7 @@ platform = ["cisco_ios"]
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces.{{ interface }}">
 interface {{ interface | resuball("IfsNormalize") }}
- description {{ port_description | re(".+") }}
+ description {{ port_description | re(".+") | strip }}
  vrf forwarding {{ vrf }}
  ip vrf forwarding {{ vrf }}
  ip access-group {{ ACL_IN }} in

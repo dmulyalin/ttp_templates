@@ -33,7 +33,7 @@ def transform_interfaces_to_status_records(payload):
   Hardware is {{ hardware | ORPHRASE }}, address is {{ mac_address | mac_eui }} (bia {{ bia | mac_eui }})
   Hardware is {{ hardware | ORPHRASE }}, address is {{ mac_address | mac_eui }}
   Hardware is {{ hardware | ORPHRASE }}
-  Description: {{ description | ORPHRASE }}
+  Description: {{ description | re(".+") | strip }}
   MTU {{ mtu | to_int }} bytes, BW {{ speed_kbps | to_int }} Kbit (Max: {{ max_speed_kbps | to_int }} Kbit)
   MTU {{ mtu | to_int }} bytes, BW {{ speed_kbps | to_int }} Kbit
   {{ duplex }}-duplex, {{ displayed_speed }}, {{ link_details | ORPHRASE }}

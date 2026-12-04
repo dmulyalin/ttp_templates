@@ -43,7 +43,7 @@
   rate_pps_out: null
   rate_interval: null
 - name: Ethernet1/1
-  description: null
+  description: 01-5342-DC1-smp-cluster-switch01     Te1/0/45
   mtu: 1500
   mac_address: 54:7f:32:43:12:12
   duplex: auto
@@ -65,7 +65,7 @@
   rate_pps_out: 0
   rate_interval: 30
 - name: Ethernet12/4
-  description: null
+  description: 114-114-a01.router  HundredGigE1/0/52
   mtu: 9100
   mac_address: 00:de:33:31:11:00
   duplex: full

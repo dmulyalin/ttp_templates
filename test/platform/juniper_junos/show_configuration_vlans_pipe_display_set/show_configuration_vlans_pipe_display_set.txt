@@ -5,12 +5,15 @@ set vlans SERVERS description "Application servers"
 set vlans GUEST vlan-id 30
 set vlans GUEST l3-interface irb.30
 set vlans MLAG_PEER vlan-id 4094
+set vlans VLAN123 vlan-id 123
 set vlans INCOMPLETE description "No VLAN ID configured"
 set interfaces xe-0/0/2 unit 0 family ethernet-switching interface-mode trunk
 set interfaces xe-0/0/2 unit 0 family ethernet-switching vlan members USERS
 set interfaces xe-0/0/2 unit 0 family ethernet-switching vlan members SERVERS
 set interfaces xe-0/0/3 unit 0 family ethernet-switching interface-mode access
 set interfaces xe-0/0/3 unit 0 family ethernet-switching vlan members GUEST
+set interfaces ge-0/0/15 description "temp port"
+set interfaces ge-0/0/15 unit 0 family ethernet-switching vlan members VLAN123
 set interfaces ae0 unit 100 vlan-id 100
 set interfaces ae1 native-vlan-id 101
 set interfaces ae1 unit 101 vlan-id 101

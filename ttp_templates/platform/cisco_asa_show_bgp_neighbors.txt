@@ -35,7 +35,7 @@ def transform(payload):
 
 <group name="neighbors*">
 BGP neighbor is {{ remote_address | _start_ }}, context {{ context }}, remote AS {{ remote_as | to_int }}, {{ peering_type }} link
- Description: {{ description | ORPHRASE }}
+ Description: {{ description | re(".+") | strip }}
   BGP version {{ ignore }}, remote router ID {{ router_id }}
   BGP state = {{ bgp_state | ORPHRASE }}
   Last read {{ ignore }}, last write {{ ignore }}, hold time is {{ hold_time | to_int }}, keepalive interval is {{ keepalive | to_int }} seconds
@@ -52,7 +52,7 @@ router bgp {{ router_asn | _start_ }}
  <group name="families*">
  address-family {{ afi | _start_ }} {{ safi }}
   <group name="statements*">
-  neighbor {{ peer | _start_ }} description {{ description | ORPHRASE }}
+  neighbor {{ peer | _start_ }} description {{ description | re(".+") | strip }}
   neighbor {{ peer | _start_ }} route-map {{ policy }} {{ direction }}
   </group>
  exit-address-family {{ _end_ }}

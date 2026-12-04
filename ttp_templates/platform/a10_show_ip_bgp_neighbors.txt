@@ -28,7 +28,7 @@ def transform_bgp_neighbors_to_records(payload):
 
 <group name="neighbors*">
 BGP neighbor is {{ remote_address | _start_ }}, remote AS {{ remote_as | to_int }}, local AS {{ local_as | to_int }}, {{ link_type }} link
- Description: {{ description | ORPHRASE }}
+ Description: {{ description | re(".+") | strip }}
  Member of peer-group {{ peer_group }} for session parameters
   BGP version {{ ignore }}, remote router ID {{ router_id }}
   BGP state = {{ bgp_state | ORPHRASE }}

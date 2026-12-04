@@ -50,7 +50,7 @@ System descr : {{ description | PHRASE }}
 
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces**.{{ interface }}**">
-set interfaces {{ interface | resuball(IfsNormalize) }} description "{{ description | re(".+") }}"
+set interfaces {{ interface | resuball(IfsNormalize) }} description "{{ description | re(".+") | strip }}"
 set interfaces {{ interface | resuball(IfsNormalize) }} ether-options 802.3ad {{ lag_id | DIGIT }}
 set interfaces {{ interface | resuball(IfsNormalize) }} mtu {{ mtu }}
 set interfaces {{ interface | resuball(IfsNormalize) }} aggregated-ether-options lacp {{ lag_mode }}
@@ -59,7 +59,7 @@ set interfaces {{ interface | resuball(IfsNormalize) }} aggregated-ether-options
 <!-- Interfaces state group -->
 <group name="{{ local_hostname }}.interfaces**.{{ interface }}**.state">    
 Physical interface: {{ interface | _start_ | resuball(IfsNormalize) | macro("check_is_physical_port") }}, {{ admin | ORPHRASE }}, Physical link is {{ line | ORPHRASE }}
-  Description: {{ description | re(".+") }}
+  Description: {{ description | re(".+") | strip }}
   Link-level type: Ethernet, MTU: {{ mtu }}, Speed: {{ bw_gbits }}Gbps, {{ ignore(PHRASE) }}
   Current address: {{ mac }}, Hardware address: {{ ignore }}
 </group>

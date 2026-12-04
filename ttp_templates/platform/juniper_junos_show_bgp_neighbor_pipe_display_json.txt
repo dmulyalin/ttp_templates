@@ -88,7 +88,7 @@ set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} allow {{ re
 set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} peer-as {{ remote_as }}
 set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} local-as {{ local_as }}
 set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} local-address {{ local_address }}
-set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} description {{ description | ORPHRASE }}
+set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} description {{ description | re(".+") | strip }}
 set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} type {{ peering_type }}
 set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} hold-time {{ hold_time }}
 set routing-instances {{ vrf }} protocols bgp group {{ peer_group }} multihop ttl {{ max_ttl }}
@@ -101,7 +101,7 @@ set protocols bgp group {{ peer_group }} allow {{ remote_address_range | ORPHRAS
 set protocols bgp group {{ peer_group }} peer-as {{ remote_as }}
 set protocols bgp group {{ peer_group }} local-as {{ local_as }}
 set protocols bgp group {{ peer_group }} local-address {{ local_address }}
-set protocols bgp group {{ peer_group }} description {{ description | ORPHRASE }}
+set protocols bgp group {{ peer_group }} description {{ description | re(".+") | strip }}
 set protocols bgp group {{ peer_group }} type {{ peering_type }}
 set protocols bgp group {{ peer_group }} hold-time {{ hold_time }}
 set protocols bgp group {{ peer_group }} multihop ttl {{ max_ttl }}

@@ -1,5 +1,20 @@
 # Release Notes
 
+## 0.6.24
+
+### BUGS
+
+1. Fixed the Juniper Junos `vlans` getter omitting untagged VLAN membership
+   for interfaces with `family ethernet-switching vlan members` configured
+   and no explicit `interface-mode`. The getter now defaults to access mode.
+2. Fixed the `interfaces` getter to trim leading and trailing whitespace from
+   descriptions on A10, Arista EOS, Cisco IOS, Cisco IOS-XR, Cisco NX-OS, and
+   Juniper Junos.
+3. Fixed description parsing in platform, YANG, and integration templates to
+   trim surrounding whitespace and preserve repeated spaces within descriptions.
+
+---
+
 ## 0.6.23
 
 ### BUGS

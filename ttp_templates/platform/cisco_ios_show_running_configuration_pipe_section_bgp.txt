@@ -170,7 +170,7 @@ router bgp {{ asn }}
  <group name="neighbors**.{{ neighbor }}**" method="table">
  neighbor {{ neighbor | let("is_peer_group", True) }} peer-group
  neighbor {{ neighbor }} remote-as {{ asn }}
- neighbor {{ neighbor }} description {{ description | re(".+") }}
+ neighbor {{ neighbor }} description {{ description | re(".+") | strip }}
  neighbor {{ neighbor }} update-source {{ update_source }}
  neighbor {{ neighbor }} peer-group {{ peer_group }}
  neighbor {{ neighbor | let("disabled", True) }} shutdown
@@ -220,7 +220,7 @@ router bgp {{ asn }}
  
   <group name="neighbors**.{{ neighbor }}**" method="table">  
   neighbor {{ neighbor }} remote-as {{ asn }}
-  neighbor {{ neighbor }} description {{ description | re(".+") }}
+  neighbor {{ neighbor }} description {{ description | re(".+") | strip }}
   neighbor {{ neighbor | let("activate", True) }} activate
   neighbor {{ neighbor | let("disabled", True) }} shutdown
   neighbor {{ neighbor | let("next_hop_self", True) }} next-hop-self

@@ -8,7 +8,7 @@ interface {{ interface }}
  vlan-type dot1q {{ dot1q }}
  dot1q termination vid {{ dot1q }}
  mtu {{ mtu }}
- description {{ description | re(".*") }}
+ description {{ description | re(".*") | strip }}
  ip binding vpn-instance {{ vrf }}
  ip address {{ ipv4 }} {{ mask_v4 }}
  ipv6 address {{ ipv6 }}/{{ mask_v6 }}

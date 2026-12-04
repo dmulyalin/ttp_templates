@@ -85,7 +85,7 @@ def transform_interfaces_to_records(data):
 ## ------------------------------------------------------------------------------------------
 <group functions="contains('name')">
 interface {{ name | _start_ }}
- description {{ description | re(".*") | default("") }}
+ description {{ description | re(".*") | strip | default("") }}
  shutdown {{ enabled | set(False) | default(True) }}
  no shutdown {{ enabled | set(True) | default(True) }}
  mtu {{ mtu | to_int }}

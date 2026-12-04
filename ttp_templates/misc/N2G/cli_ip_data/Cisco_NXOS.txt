@@ -19,7 +19,7 @@ platform = ["nxos_ssh", "cisco_nxos"]
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces.{{ interface }}">
 interface {{ interface | resuball("IfsNormalize") }}
-  description {{ port_description | re(".+") }}
+  description {{ port_description | re(".+") | strip }}
   vrf member {{ vrf }}
   ip access-group {{ ACL_IN }} in
   ip access-group {{ ACL_OUT }} out

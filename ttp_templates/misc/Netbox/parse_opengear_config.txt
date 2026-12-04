@@ -90,7 +90,7 @@ config.interfaces.{{ name }}.disabled {{ disabled | default("off") }}
 <group name="console_server_ports**.{{ name }}**" method="table">
 config.ports.{{ name }}.charsize {{ charsize }}
 config.ports.{{ name }}.flowcontrol {{ flowcontrol }}
-config.ports.{{ name }}.label {{ description | re(".+") }}
+config.ports.{{ name }}.label {{ description | re(".+") | strip }}
 config.ports.{{ name }}.parity {{ parity }}
 config.ports.{{ name }}.pinout {{ pinout }}
 config.ports.{{ name }}.speed {{ speed }}

@@ -41,7 +41,7 @@ Trunk {{ identifier | _start_ | let("kind", "trunk") }} is {{ status_admin_raw |
   {{ errors_in | to_int }} input errors  {{ crc_errors | to_int }} CRC  {{ input_error_details | ORPHRASE }}
   {{ packets_out | to_int }} packets output  {{ bytes_out | to_int }} bytes
   {{ errors_out | to_int }} output errors  {{ output_error_details | ORPHRASE }}
-  Interface name is {{ description | ORPHRASE }}
+  Interface name is {{ description | re(".+") | strip }}
   {{ rate_interval_in | to_int }} second input rate: {{ rate_bps_in | to_int }} bits/sec, {{ rate_pps_in | to_int }} packets/sec, {{ input_utilization_raw | ORPHRASE }}
   {{ rate_interval_in | to_int }} second input rate: {{ rate_bps_in | to_int }} bits/sec, {{ rate_pps_in | to_int }} packets/sec
   {{ rate_interval_out | to_int }} second output rate: {{ rate_bps_out | to_int }} bits/sec, {{ rate_pps_out | to_int }} packets/sec, {{ output_utilization_raw | ORPHRASE }}

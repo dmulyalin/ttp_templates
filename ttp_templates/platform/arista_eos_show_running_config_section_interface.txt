@@ -79,7 +79,7 @@ def transform_interfaces_to_records(data):
 
 <group>
 interface {{ name | _start_ }}
-   description {{ description | re(".+") }}
+   description {{ description | re(".+") | strip }}
    mtu {{ mtu | to_int }}
    no switchport {{ is_l3_interface | set(True) }}
    vrf {{ vrf }}

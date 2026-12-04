@@ -21,7 +21,7 @@ platform = ["fortinet"]
 config system interface {{ _start_ }}
     <group name="{{ interface }}">
     edit "{{ interface }}"
-        set description "{{ port_description | re(".+") }}"
+        set description "{{ port_description | re(".+") | strip }}"
         set vdom "{{ vrf }}"
         set allowaccess {{ ACL_IN | ORPHRASE }}
         set interface "{{ parent_interface }}"

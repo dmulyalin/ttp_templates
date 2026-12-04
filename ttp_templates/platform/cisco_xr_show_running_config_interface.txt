@@ -83,7 +83,7 @@ def transform_interfaces_to_records(data):
 <group functions="contains('name')">
 interface {{ name | _start_ }}
 interface {{ name | _start_ | let("l2transport", True) }} l2transport
- description {{ description | re(".*") | default("") }}
+ description {{ description | re(".*") | strip | default("") }}
  mtu {{ mtu | to_int }}
  service-policy input {{ qos_policy_in }}
  service-policy output {{ qos_policy_out }}

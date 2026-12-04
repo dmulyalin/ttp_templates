@@ -70,7 +70,7 @@ hostname {{ hostname }}
 interface {{ interface | resuball(IfsNormalize) }}
  mtu {{ mtu }}
  vrf {{ vrf }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  ipv4 address {{ ip | PHRASE | joinmatches(",") }}
  ipv4 address {{ ip | PHRASE | joinmatches(",") }} secondary
  ipv6 address {{ ip | joinmatches(",") }}
@@ -84,7 +84,7 @@ interface {{ interface | resuball(IfsNormalize) }}
   Hardware is {{ hardware }} interface
   Hardware is {{ hardware | ORPHRASE }} interface(s), address is {{ mac }}
   Hardware is {{ hardware | ORPHRASE }}, address is {{ mac }} (bia {{ ignore }})
-  Description: {{ description | re(".+") }}
+  Description: {{ description | re(".+") | strip }}
   Internet address is {{ ip }}
   MTU {{ mtu }} bytes, BW {{ bw_kbits }} Kbit (Max: 1000000 Kbit)
   MTU {{ mtu }} bytes, BW {{ bw_kbits }} Kbit
@@ -99,7 +99,7 @@ interface {{ interface | resuball(IfsNormalize) }}
 Local Interface: {{ src_label | resuball(IfsNormalize) }}
 Chassis id: {{ data.chassis_id }}
 Port id: {{ trgt_label | ORPHRASE | resuball(IfsNormalize) }}
-Port Description: {{ data.peer_port_description | re(".+") }}
+Port Description: {{ data.peer_port_description | re(".+") | strip }}
 System Name: {{ target.id | split("(") | item(0) }}
 System Name: {{ data.peer_system_name | PHRASE }}
 System Capabilities: {{ data.peer_capabilities | ORPHRASE }}

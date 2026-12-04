@@ -225,7 +225,7 @@ commands = [
 ## ietf-interface section
 ## ----------------------------------------------------------------------------
 interface {{ name | macro(add_iftype) }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  shutdown {{ enabled | set(False) | let("admin-status", "down") }}
  {{ link-up-down-trap-enable | set(enabled) }}
  {{ admin-status | set(up) }}

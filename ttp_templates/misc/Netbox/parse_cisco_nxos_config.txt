@@ -105,7 +105,7 @@ vlan {{ vlan }}
 ## ------------------------------------------------------------------------------------------
 <group name="vrf*">
 vrf context {{ name }}
-  description {{ description | re(".+") | default("") }}
+  description {{ description | re(".+") | strip | default("") }}
   rd {{ rd }}
 {{ _end_ }}
 </group>
@@ -122,7 +122,7 @@ ntp server {{ server }} use-vrf {{ vrf }}
 ## ------------------------------------------------------------------------------------------
 <group name="interfaces*" functions="contains('name') | macro('add_interface_type') | macro('add_parent_interface')">
 interface {{ name | _start_ }}
-  description {{ description | re(".*") | default("") }}
+  description {{ description | re(".*") | strip | default("") }}
   no shutdown {{ enabled | set(True) | default(False) }}
   shutdown {{ enabled | set(False) }}
   mtu {{ mtu | to_int }}
@@ -169,7 +169,7 @@ router bgp {{ asn }}
   neighbor {{ neighbor_ip | let("is_peer_group", False) }}
     remote-as {{ neighbor_asn }}
     inherit peer {{ peer_group }}  
-    description {{ description | re(".+") }}
+    description {{ description | re(".+") | strip }}
   </group>
 
 
@@ -186,7 +186,7 @@ router bgp {{ asn }}
     
       inherit peer {{ peer_group }}  
       remote-as {{ neighbor_asn }}
-      description {{ description | re(".+") }}
+      description {{ description | re(".+") | strip }}
       
       <group name="afi.{{ afi }}">  
       address-family {{ afi }} {{ safi }}

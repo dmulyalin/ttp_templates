@@ -22,6 +22,12 @@
   description: null
   tagged_interfaces: []
   untagged_interfaces: []
+- vid: 123
+  name: VLAN123
+  description: null
+  tagged_interfaces: []
+  untagged_interfaces:
+  - ge-0/0/15.0
 - vid: 100
   name: VLAN100
   description: null

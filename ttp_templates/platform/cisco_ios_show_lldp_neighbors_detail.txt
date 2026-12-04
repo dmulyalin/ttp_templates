@@ -24,7 +24,7 @@ def transform(payload):
 Local Intf: {{ interface | _start_ }}
 Chassis id: {{ remote_chassi_id | ORPHRASE }}
 Port id: {{ remote_interface | ORPHRASE }}
-Port Description: {{ remote_interface_description | ORPHRASE }}
+Port Description: {{ remote_interface_description | re(".+") | strip }}
 System Name: {{ remote_device | ORPHRASE }}
 
 <group name="management_addresses*">

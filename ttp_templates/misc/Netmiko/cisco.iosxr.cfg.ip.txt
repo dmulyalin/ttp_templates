@@ -231,7 +231,7 @@ set_all = [
 
 <group name="intf_lookup**.{{ interface }}">
 interface {{ interface | resuball("short_interface_names") }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  vrf {{ vrf | default("default") }}
 </group>
 

@@ -95,7 +95,7 @@ set_all = [
 
 <group chain="record_all">
 interface {{ interface | resuball("short_interface_names") }}
- description {{ description | re(".+") }}
+ description {{ description | re(".+") | strip }}
  vrf forwarding {{ vrf | default("default") }}
  <group name="/" chain="set_all" method="table">
  ip address {{ ipv4 | IP }} {{ mask }}

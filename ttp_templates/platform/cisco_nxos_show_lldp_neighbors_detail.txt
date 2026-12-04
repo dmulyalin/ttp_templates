@@ -30,9 +30,9 @@ def transform_lldp_neighbors_to_records(payload):
 Chassis id: {{ remote_chassi_id_raw | ORPHRASE | _start_ }}
 Port id: {{ remote_interface | ORPHRASE }}
 Local Port id: {{ interface | ORPHRASE }}
-Port Description: {{ remote_interface_description | ORPHRASE }}
+Port Description: {{ remote_interface_description | re(".+") | strip }}
 System Name: {{ remote_device | ORPHRASE }}
-System Description: {{ remote_system_description | ORPHRASE }}
+System Description: {{ remote_system_description | re(".+") | strip }}
 Management Address: {{ management_ipv4 | ORPHRASE }}
 Management Address IPV6: {{ management_ipv6 | ORPHRASE }}
 </group>

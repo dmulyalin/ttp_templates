@@ -114,7 +114,7 @@ grpc {{ _start_ }}
 <group name="vrf*">
 vrf {{ name}}
  rd {{ rd }}
- description {{ description | re(".+") | default("") }}
+ description {{ description | re(".+") | strip | default("") }}
  
  <group name="afi.{{ afi }}_{{ sub_afi }}">
  address-family {{ afi }} {{ sub_afi }}
@@ -160,7 +160,7 @@ interface {{ name | _start_ }}
 interface {{ name | _start_ }} l2transport
 interface preconfigure {{ name | _start_ | let("preconfigure", True) }}
 interface preconfigure {{ name | _start_ | let("preconfigure", True) }} l2transport
- description {{ description | re(".*") | default("") }}
+ description {{ description | re(".*") | strip | default("") }}
  mtu {{ mtu | to_int }}
  service-policy input {{ qos_policy_in }}
  service-policy output {{ qos_policy_out }}
@@ -266,7 +266,7 @@ l2vpn {{ _start_ }}
  bridge group {{ bridge_group_name }}
   <group name="bridge_domains*">
   bridge-domain {{ bridge_domain_name }}
-   description {{ description | re(".+") }}
+   description {{ description | re(".+") | strip }}
    multicast-source {{ multicast_source }}
    igmp snooping profile {{ igmp_snooping_profile }}
    routed interface {{ routed_interface }}
@@ -307,7 +307,7 @@ router bgp {{ asn }}
   bfd multiplier {{ bfd_multiplier }}
   bfd minimum-interval {{ bfd_minimum_interval }}
   password encrypted {{ ignore }} {{ hello_auth_enabled | set(True) }}
-  description {{ description | re(".+") }}
+  description {{ description | re(".+") | strip }}
   update-source {{ update_source }} 
   
   <group name="afi.{{ afi }}_{{ sub_afi }}">
@@ -328,7 +328,7 @@ router bgp {{ asn }}
  neighbor {{ neighbor_ip }}
   remote-as {{ neighbor_asn }}
   use neighbor-group {{ neighbor_group }}
-  description {{ description | re(".+") }}
+  description {{ description | re(".+") | strip }}
   update-source {{ update_source }}
  </group>   
   
@@ -346,7 +346,7 @@ router bgp {{ asn }}
   neighbor {{ neighbor_ip }}
    remote-as {{ neighbor_asn }}
    use neighbor-group {{ neighbor_group }}
-   description {{ description | re(".+") }}
+   description {{ description | re(".+") | strip }}
    
    <group name="afi.{{ afi }}_{{ sub_afi }}">
    address-family {{ afi }} {{ sub_afi }}

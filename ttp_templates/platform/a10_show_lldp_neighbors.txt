@@ -29,9 +29,9 @@ def transform_lldp_neighbors_to_records(payload):
 interface {{ interface | ORPHRASE | _start_ }}:
 chassis: {{ remote_chassi_id_raw | ORPHRASE }}
 port: {{ remote_interface | ORPHRASE }}
-port description: {{ remote_interface_description | ORPHRASE }}
+port description: {{ remote_interface_description | re(".+") | strip }}
 system name: {{ remote_device | ORPHRASE }}
-system description: {{ remote_system_description | ORPHRASE }}
+system description: {{ remote_system_description | re(".+") | strip }}
 management address: {{ remote_device_management_ip | ORPHRASE }}
 </group>
 

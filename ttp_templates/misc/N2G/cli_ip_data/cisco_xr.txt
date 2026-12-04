@@ -24,7 +24,7 @@ hostname {{ local_hostname }}
 <!-- Interfaces configuration group -->
 <group name="{{ local_hostname }}.interfaces.{{ interface }}">
 interface {{ interface | resuball("IfsNormalize") }}
- description {{ port_description | re(".+") }}
+ description {{ port_description | re(".+") | strip }}
  vrf {{ vrf }}
  <group name="ip_addresses*" chain="add_network()" method="table">
  ipv4 address {{ ip | IP }} {{ netmask }}

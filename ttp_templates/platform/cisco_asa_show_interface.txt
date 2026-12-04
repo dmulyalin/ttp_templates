@@ -44,7 +44,7 @@ Interface {{ name | _start_ }} {{ nameif }}, is {{ interface_status | ORPHRASE }
 {{ ignore("\\s+") }}Hardware is {{ hardware | ORPHRASE }}, BW {{ speed_mbps | to_int }} Mbps, DLY {{ delay | ORPHRASE }}
 {{ ignore("\\s+") }}{{ duplex_status | re(".+-[Dd]uplex.*") }}, {{ speed_status | ORPHRASE }}
 {{ ignore("\\s+") }}VLAN identifier {{ vlan | to_int }}
-{{ ignore("\\s+") }}Description: {{ description | ORPHRASE }}
+{{ ignore("\\s+") }}Description: {{ description | re(".+") | strip }}
 {{ ignore("\\s+") }}MAC address {{ mac_address | mac_eui }}, MTU {{ mtu | to_int }}
 {{ ignore("\\s+") }}MAC address {{ mac_address | mac_eui }}, MTU not set
 {{ ignore("\\s+") }}{{ packets_in | to_int }} packets input, {{ bytes_in | to_int }} bytes, {{ input_no_buffer | to_int }} no buffer

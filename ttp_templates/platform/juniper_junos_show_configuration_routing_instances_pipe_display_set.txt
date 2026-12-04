@@ -40,8 +40,8 @@ def transform_vrfs_to_records(data):
 </macro>
 
 <group name="vrfs**.{{ name }}**" method="table">
-set routing-instances {{ name }} description "{{ description | re(".+") }}"
-set routing-instances {{ name }} description {{ description | re(".+") }}
+set routing-instances {{ name }} description "{{ description | re(".+") | strip }}"
+set routing-instances {{ name }} description {{ description | re(".+") | strip }}
 set routing-instances {{ name }} instance-type {{ instance_type }}
 set routing-instances {{ name }} route-distinguisher {{ rd }}
 set routing-instances {{ name }} vrf-target {{ rt_both | to_list | joinmatches }}

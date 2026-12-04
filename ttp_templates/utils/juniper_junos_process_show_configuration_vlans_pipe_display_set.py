@@ -71,7 +71,7 @@ def transform_vlans_config(payload: Dict[str, Any]) -> List[Dict[str, Any]]:
             vlan_members = [
                 member["vlan"] for member in switching.get("vlans", [])
             ]
-            if switching.get("dot1q_mode") == "access":
+            if switching.get("dot1q_mode", "access") == "access":
                 if vlan_members:
                     untagged_value = vlan_members[0]
             elif switching.get("dot1q_mode") == "trunk":

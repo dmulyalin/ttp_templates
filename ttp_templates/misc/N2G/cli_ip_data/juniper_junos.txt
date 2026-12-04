@@ -47,7 +47,7 @@ name="{{ local_hostname }}.interfaces**.{{ interface }}**"
 functions="sformat('{interface}.{unit}', 'interface') | del('unit')" 
 method="table"
 >
-set interfaces {{ interface }} unit {{ unit }} description "{{ port_description | re(".+") }}"
+set interfaces {{ interface }} unit {{ unit }} description "{{ port_description | re(".+") | strip }}"
 </group>
 
 <!-- ARP cache group -->
